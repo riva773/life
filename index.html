@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Life</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Life">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f4f6">
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f2f4f6;color:#15202b}#k{max-width:420px;margin:30vh auto 0;padding:0 20px}input{display:block;width:100%;min-height:44px;font:inherit;border:1px solid #cfd8e0;border-radius:10px;padding:0 10px;box-sizing:border-box;background:#fff}button{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#1f4e79;color:#fff;font:inherit;font-weight:700}</style>
+</head>
+<body>
+<div id="k" hidden><input id="i" type="url" autocomplete="off" aria-label="link"><button id="b">OK</button><p id="m"></p></div>
+<script>
+(async()=>{
+const L=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const c=L('life.cfg')||{url:'',tok:'',job:[],kcal:1600,p:125};
+const take=s=>{const m=String(s).match(/#setup=([^|]+)\|(.+)$/);if(!m)return false;c.url=decodeURIComponent(m[1]);c.tok=decodeURIComponent(m[2]);localStorage.setItem('life.cfg',JSON.stringify(c));return true};
+if(take(location.hash))history.replaceState(null,'',location.pathname);
+async function dec(p,t){const b=new Uint8Array(await (await fetch(p,{cache:'no-cache'})).arrayBuffer());const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveKey']);const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28)))}
+function ask(t){const k=document.getElementById('k');k.hidden=false;document.getElementById('m').textContent=t||'';document.getElementById('b').onclick=()=>{if(take(document.getElementById('i').value))go();else document.getElementById('m').textContent='NG'}}
+async function go(){let h;try{h=await dec('0.bin',c.tok)}catch(e){return ask('NG')}document.open();document.write(h);document.close()}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(c.tok)go();else ask('');
+})();
+</script>
+</body>
+</html>
