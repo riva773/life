@@ -1,4 +1,4 @@
-const CACHE = 'v25';
+const CACHE = 'v26';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', '0.bin', '1.bin', '3.bin', '4.bin', '5.bin', '6.bin'];
 async function clean(res) {
   if (!res || !res.redirected) return res;
