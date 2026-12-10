@@ -1,5 +1,5 @@
-const CACHE = 'v19';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', '0.bin', '1.bin'];
+const CACHE = 'v20';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', '0.bin', '1.bin', '3.bin', '4.bin', '5.bin'];
 async function clean(res) {
   if (!res || !res.redirected) return res;
   const body = await res.blob();
