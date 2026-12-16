@@ -1,4 +1,4 @@
-const CACHE = 'v65';
+const CACHE = 'v66';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', '0.bin', '1.bin', '3.bin', '4.bin', '5.bin', '6.bin'];
 async function clean(res) {
   if (!res || !res.redirected) return res;
@@ -37,3 +37,4 @@ self.addEventListener('fetch', e => {
     catch (err) { return new Response('', { status: 504 }); }
   })());
 });
+
